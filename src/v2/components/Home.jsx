@@ -20,12 +20,14 @@ import { prefersReducedMotion } from '../lib/useOverlay';
 // pictures that crop cleanly on a phone (the faceoff photo cuts the centre-ice logo in half, so it stays in the gallery)
 const heroSlides = [photos.groupIce2025, photos.team2024, photos.mayorFood2025, photos.foodBins2025];
 
-// the rink photo: four pictures crossfade slowly, each drifting a little while it holds
+// the rink photo: four pictures crossfade slowly, each drifting a little while it holds.
+// The rotation waits for the first picture, so a slow connection never skips past it.
 const HeroPhoto = () => {
   const [on, setOn] = useState(0);
+  const [firstLoaded, setFirstLoaded] = useState(false);
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (!firstLoaded || prefersReducedMotion()) return;
     let timer;
     const start = () => {
       timer = setInterval(() => setOn((n) => (n + 1) % heroSlides.length), 6500);
@@ -40,13 +42,18 @@ const HeroPhoto = () => {
       clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, []);
+  }, [firstLoaded]);
 
   return (
     <figure className="hero__photo" data-load="open">
       {heroSlides.map((p, n) => (
         <div className={`hero__slide ${n === on ? 'is-on' : ''}`} key={n} aria-hidden={n !== on}>
-          <Picture photo={p} sizes="(min-width: 1024px) 50vw, 100vw" priority={n === 0} />
+          <Picture
+            photo={p}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            priority={n === 0}
+            onLoad={n === 0 ? () => setFirstLoaded(true) : undefined}
+          />
         </div>
       ))}
       <figcaption className="hero__caption">{heroSlides[on].caption}</figcaption>

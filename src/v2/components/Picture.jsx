@@ -3,7 +3,7 @@ import React from 'react';
 const mime = (fmt) => (fmt === 'jpg' || fmt === 'jpeg' ? 'image/jpeg' : `image/${fmt}`);
 
 // renders a vite-imagetools `as=picture` import with avif and webp sources and a jpg fallback
-const Picture = ({ photo, pic, alt, sizes = '100vw', priority = false, className = '', style, pos }) => {
+const Picture = ({ photo, pic, alt, sizes = '100vw', priority = false, className = '', style, pos, onLoad }) => {
   const p = pic || photo.pic;
   return (
     <picture>
@@ -19,6 +19,7 @@ const Picture = ({ photo, pic, alt, sizes = '100vw', priority = false, className
         fetchPriority={priority ? 'high' : undefined}
         decoding="async"
         className={className}
+        onLoad={onLoad}
         style={{ objectPosition: pos ?? photo?.pos, ...style }}
       />
     </picture>
