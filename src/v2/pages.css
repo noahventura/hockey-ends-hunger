@@ -215,9 +215,6 @@
 .option { padding: 28px 24px; }
 .option p { margin: 0; }
 .option__name { font-size: var(--step-head); margin-bottom: 16px !important; }
-.partner__photo { margin: 12px 0 0; }
-.partner__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.partner__photo figcaption { margin-top: 10px; }
 @media (min-width: 1024px) {
   .partner__why { grid-column: 1 / 7; }
   .partner__options { grid-column: 8 / 13; }

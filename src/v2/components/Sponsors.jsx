@@ -29,8 +29,8 @@ const Sponsors = () => {
             </a>
           </div>
           <figure className="sponsor__photo" data-load="open">
-            <Picture photo={photos.raffle2025} sizes="(min-width: 1024px) 50vw, 100vw" priority />
-            <figcaption className="hero__caption">{photos.raffle2025.caption}</figcaption>
+            <Picture photo={photos.foodTable2025} sizes="(min-width: 1024px) 50vw, 100vw" pos="0% 40%" priority />
+            <figcaption className="hero__caption">The 2025 sponsor banner beside the food drive table</figcaption>
           </figure>
         </div>
       </section>
@@ -53,12 +53,12 @@ const Sponsors = () => {
           </ul>
           <div className="boards__photos">
             <figure data-reveal="shutter">
-              <Picture photo={photos.foodTable2025} sizes="(min-width: 1024px) 50vw, 100vw" pos="0% 40%" />
-              <figcaption className="small">The 2025 sponsor banner beside the food drive table</figcaption>
+              <Picture photo={photos.raffle2025} sizes="(min-width: 1024px) 50vw, 100vw" />
+              <figcaption className="small">Raffle prizes at the 2025 after party, donated by our sponsors</figcaption>
             </figure>
             <figure data-reveal="shutter" style={{ '--i': 1 }}>
               <Picture photo={photos.mayorFood2025} sizes="(min-width: 1024px) 50vw, 100vw" pos="0% 35%" />
-              <figcaption className="small">The same banner behind the 2025 food drive collection</figcaption>
+              <figcaption className="small">The sponsor banner behind the 2025 food drive collection</figcaption>
             </figure>
           </div>
         </div>
@@ -97,10 +97,6 @@ const Sponsors = () => {
                 NFP#&nbsp;{NFP}.
               </p>
             </div>
-            <figure className="partner__photo" data-reveal="shutter" style={{ '--i': 4 }}>
-              <Picture photo={photos.groupIce2025} sizes="(min-width: 1024px) 40vw, 100vw" />
-              <figcaption className="small">{photos.groupIce2025.caption}</figcaption>
-            </figure>
           </div>
         </div>
       </section>
