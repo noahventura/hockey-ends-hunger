@@ -67,6 +67,9 @@
 .boards__photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .boards__photos figcaption { margin-top: 10px; color: rgb(255 255 255 / 0.86); }
 @media (min-width: 768px) { .boards__photos { grid-template-columns: 1fr 1fr; } }
+/* one photo across the section: the sponsor banner and the collection in front of it */
+.boards__photos--wide { grid-template-columns: 1fr; }
+@media (min-width: 768px) { .boards__photos--wide img { aspect-ratio: 21 / 9; } }
 @media (min-width: 1024px) {
   .lastyear__main { grid-column: 1 / 8; }
   .lastyear__text { grid-column: 9 / 13; }

@@ -51,13 +51,9 @@ const Sponsors = () => {
               </li>
             ))}
           </ul>
-          <div className="boards__photos">
+          <div className="boards__photos boards__photos--wide">
             <figure data-reveal="shutter">
-              <Picture photo={photos.raffle2025} sizes="(min-width: 1024px) 50vw, 100vw" />
-              <figcaption className="small">Raffle prizes at the 2025 after party, donated by our sponsors</figcaption>
-            </figure>
-            <figure data-reveal="shutter" style={{ '--i': 1 }}>
-              <Picture photo={photos.mayorFood2025} sizes="(min-width: 1024px) 50vw, 100vw" pos="0% 35%" />
+              <Picture photo={photos.mayorFood2025} sizes="100vw" pos="50% 12%" />
               <figcaption className="small">The sponsor banner behind the 2025 food drive collection</figcaption>
             </figure>
           </div>

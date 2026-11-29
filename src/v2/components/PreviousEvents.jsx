@@ -22,7 +22,7 @@ const years = [
     ...results[1],
     edition: '3rd annual',
     title: 'The 2025 charity game',
-    text: 'Our biggest year yet. Thanks to the incredible support of our community, the food drive tripled and we hosted our largest after party, with raffle prizes from local businesses.',
+    text: 'Our biggest year yet. Thanks to the incredible support of our community, the food drive tripled and we hosted our largest after party and raffle.',
     photos: gallery2025,
   },
 ];

@@ -58,8 +58,8 @@ export const photos = {
     pic: raffle2025,
     year: '2025',
     title: 'Raffle prizes',
-    caption: 'Prizes from local businesses at the after party',
-    alt: 'Table of raffle prizes donated by local businesses, including Maple Leafs tickets and gift baskets',
+    caption: 'Raffle prizes at the 2025 after party',
+    alt: 'Table of raffle prizes at the 2025 after party, including Maple Leafs tickets and gift baskets',
     pos: '50% 60%',
   },
   team2024: {
