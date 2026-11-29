@@ -9,10 +9,9 @@ import SponsorCall from './SponsorCall';
 import { PosterModal } from './Poster';
 import { useViewTransitionState } from '../lib/useViewTransitionState';
 import { Slip, SlipGroup, SlipTotal, Row } from './Slip';
-import { MailIcon } from './Icons';
 import logo from '../../images/logo.png';
 import { photos } from '../data/photos';
-import { EMAIL, event2026 as ev, results, totals, fmt } from '../data/event';
+import { event2026 as ev, results, totals, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
 import { useFitText } from '../lib/useFitText';
 import { prefersReducedMotion } from '../lib/useOverlay';
@@ -92,10 +91,9 @@ const Hero = () => {
                 <RouterLink to="/previous-events" viewTransition className="btn btn-red">
                   See past years
                 </RouterLink>
-                <a className="btn btn-ice" href={`mailto:${EMAIL}`}>
-                  <MailIcon />
-                  Email us
-                </a>
+                <RouterLink to="/about" viewTransition className="btn btn-ice">
+                  Our story
+                </RouterLink>
               </div>
               <div className="hero__links">
                 <button type="button" className="link link-btn" onClick={() => setPosterOpen(true)}>
@@ -275,16 +273,6 @@ const Letter = () => (
             The Hockey Ends Hunger team
             <span className="small">Aurora, Ontario</span>
           </p>
-        </div>
-        <div className="stub">
-          <Edge kind="perf" color="var(--color-ice)" />
-          <div className="stub__body">
-            <p>Questions, or want to get involved next year?</p>
-            <a className="btn btn-navy" href={`mailto:${EMAIL}`}>
-              <MailIcon />
-              Email us
-            </a>
-          </div>
         </div>
         <Edge kind="scallop" />
       </article>

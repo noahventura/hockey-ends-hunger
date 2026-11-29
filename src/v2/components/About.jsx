@@ -3,9 +3,8 @@ import Picture from './Picture';
 import RollingFigure from './RollingFigure';
 import SponsorCall from './SponsorCall';
 import FitTitle from './FitTitle';
-import { MailIcon } from './Icons';
 import { photos } from '../data/photos';
-import { EMAIL, NFP, totals, fmt } from '../data/event';
+import { NFP, totals, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
 
 const About = () => {
@@ -99,10 +98,6 @@ const About = () => {
             <p className="small impact__nfp" data-reveal>
               Registered not-for-profit, NFP# {NFP}. All proceeds go to the Aurora Food Pantry.
             </p>
-            <a className="btn btn-navy" href={`mailto:${EMAIL}`} data-reveal>
-              <MailIcon />
-              Get in touch
-            </a>
           </div>
         </div>
       </section>

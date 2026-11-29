@@ -7,7 +7,7 @@ import FitTitle from './FitTitle';
 import { Slip, SlipTotal, Row } from './Slip';
 import { ExpandIcon } from './Icons';
 import { photos, gallery2024, gallery2025 } from '../data/photos';
-import { EMAIL, results, totals, fmt } from '../data/event';
+import { results, totals, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
 
 const years = [
@@ -141,9 +141,6 @@ const PreviousEvents = () => {
             <RouterLink to="/upcoming-events" viewTransition className="btn btn-paper">
               See the Nov 28 details
             </RouterLink>
-            <a className="btn btn-navy" href={`mailto:${EMAIL}`}>
-              Email us
-            </a>
           </div>
         </div>
       </section>

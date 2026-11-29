@@ -5,9 +5,8 @@ import Picture from './Picture';
 import FitTitle from './FitTitle';
 import { PosterThumb } from './Poster';
 import { Row } from './Slip';
-import { MailIcon } from './Icons';
 import { photos } from '../data/photos';
-import { EMAIL, event2026 as ev, results, fmt } from '../data/event';
+import { event2026 as ev, results, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
 
 const last = results[results.length - 1];
@@ -36,10 +35,6 @@ const UpcomingEvents = () => {
                 <RouterLink to="/previous-events" viewTransition className="btn btn-red">
                   See past years
                 </RouterLink>
-                <a className="btn btn-navy" href={`mailto:${EMAIL}`}>
-                  <MailIcon />
-                  Email us
-                </a>
               </div>
             </div>
           </div>
@@ -79,13 +74,6 @@ const UpcomingEvents = () => {
                 <Row label="Proceeds" value="Aurora Food Pantry" note="Every dollar raised and every can collected." />
                 <Row label="2026 totals" value="Being counted" />
               </Group>
-
-              <p className="card-sheet__close">
-                Questions? Email{' '}
-                <a className="link" href={`mailto:${EMAIL}`}>
-                  {EMAIL}
-                </a>
-              </p>
             </div>
             <Edge kind="scallop" />
           </div>

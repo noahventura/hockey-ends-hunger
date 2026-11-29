@@ -1,17 +1,15 @@
 import React from 'react';
 import Picture from './Picture';
-import SponsorCall from './SponsorCall';
 import FitTitle from './FitTitle';
-import { MailIcon } from './Icons';
 import { photos } from '../data/photos';
-import { sponsors2025, sponsorMail } from '../data/event';
+import { sponsors2025, NFP } from '../data/event';
 import { useReveal } from '../lib/useReveal';
 
-const reasons = [
-  'Support families in need right here in your local community.',
-  'Be recognized as a community leader.',
-  'Reach local families, players and fans at the game and the after party.',
-  'Help us grow our impact next year.',
+const benefits = [
+  'Your logo on our posters and event signage.',
+  'Your name on the sponsor banner at the rink, beside the food drive table.',
+  'Recognition in front of the players, families and fans at the game and the after party.',
+  'A direct part in feeding local families through the Aurora Food Pantry.',
 ];
 
 const Sponsors = () => {
@@ -21,14 +19,13 @@ const Sponsors = () => {
       <section className="page-head ground-ice" aria-labelledby="page-title">
         <div className="wrap grid12 sponsor__head">
           <div className="sponsor__text">
-            <FitTitle lines={['Sponsor Hockey', 'Ends Hunger']} max={170} />
+            <FitTitle lines={['Backed by', 'local business']} max={170} />
             <p className="lead measure pretty" data-load style={{ '--d': '320ms' }}>
-              Put your business behind next year's game, in front of the players, families and fans who fill the rink and the
-              after party.
+              Local businesses help put every Hockey Ends Hunger game on the ice. Here is what sponsoring includes, where the
+              money goes, and who backed us in 2025.
             </p>
-            <a className="btn btn-red" href={sponsorMail} data-load style={{ '--d': '420ms' }}>
-              <MailIcon />
-              Email us about sponsoring
+            <a className="link" href="#partner-title" data-load style={{ '--d': '420ms' }}>
+              What sponsors get
             </a>
           </div>
           <figure className="sponsor__photo" data-load="open">
@@ -71,10 +68,10 @@ const Sponsors = () => {
         <div className="wrap grid12">
           <div className="partner__why">
             <h2 id="partner-title" className="display h-head" data-reveal>
-              Why partner with us
+              What sponsors get
             </h2>
             <ul className="partner__list">
-              {reasons.map((r, i) => (
+              {benefits.map((r, i) => (
                 <li key={r} className="lead" data-reveal style={{ '--i': i + 1 }}>
                   {r}
                 </li>
@@ -87,25 +84,26 @@ const Sponsors = () => {
             </h3>
             <div className="option tone-0" data-reveal style={{ '--i': 1 }}>
               <p className="display option__name">Event sponsorship</p>
-              <p>Your company logo on our posters and event signage.</p>
+              <p>Your company logo on our posters and event signage, and your name on the banner at the rink.</p>
             </div>
             <div className="option tone-1" data-reveal style={{ '--i': 2 }}>
               <p className="display option__name">Custom partnership</p>
-              <p>A partnership built around your business goals. Tell us what you have in mind.</p>
+              <p>A partnership built around a business's own goals, beyond the posters and signage.</p>
             </div>
-            <figure className="partner__photo" data-reveal="shutter" style={{ '--i': 3 }}>
+            <div className="option tone-3" data-reveal style={{ '--i': 3 }}>
+              <p className="display option__name">Where the money goes</p>
+              <p>
+                All proceeds from the game go to the Aurora Food Pantry. Hockey Ends Hunger is a registered not-for-profit,
+                NFP#&nbsp;{NFP}.
+              </p>
+            </div>
+            <figure className="partner__photo" data-reveal="shutter" style={{ '--i': 4 }}>
               <Picture photo={photos.groupIce2025} sizes="(min-width: 1024px) 40vw, 100vw" />
               <figcaption className="small">{photos.groupIce2025.caption}</figcaption>
             </figure>
           </div>
         </div>
       </section>
-
-      <SponsorCall
-        heading="Let's talk"
-        text="Tell us about your business and we will build something that works for you."
-        showMore={false}
-      />
     </>
   );
 };

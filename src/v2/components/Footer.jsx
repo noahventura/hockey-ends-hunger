@@ -5,7 +5,7 @@ import Stripe from './Stripe';
 import Picture from './Picture';
 import { links } from '../data/nav';
 import { photos } from '../data/photos';
-import { EMAIL, NFP, event2026 as ev, mapLink } from '../data/event';
+import { NFP, event2026 as ev, mapLink } from '../data/event';
 import { useFitText } from '../lib/useFitText';
 
 // the back of the postcard, then the name across the full width
@@ -37,12 +37,6 @@ const Footer = () => {
                 <Picture photo={photos.trio2024} alt="" sizes="96px" />
               </div>
               <ul>
-                <li>
-                  <a className="link" href={`mailto:${EMAIL}`}>
-                    {EMAIL.split('@')[0]}@<wbr />
-                    {EMAIL.split('@')[1]}
-                  </a>
-                </li>
                 <li>
                   <a className="link" href={mapLink(`${ev.game.place}, ${ev.game.address}`)} target="_blank" rel="noopener noreferrer">
                     {ev.game.place}

@@ -3,8 +3,6 @@ import { NavLink, Link as RouterLink, useLocation } from 'react-router-dom';
 import logoWhite from '../../images/logowhite.png';
 import Stripe from './Stripe';
 import { useOverlay } from '../lib/useOverlay';
-import { EMAIL } from '../data/event';
-import { MailIcon } from './Icons';
 import { links } from '../data/nav';
 
 const Menu = ({ open, onClose }) => {
@@ -37,12 +35,6 @@ const Menu = ({ open, onClose }) => {
           <br />
           Totals and photos are coming soon.
         </p>
-        {open && (
-          <a className="btn btn-red btn-block" href={`mailto:${EMAIL}`}>
-            <MailIcon />
-            Email us
-          </a>
-        )}
       </div>
     </div>
   );
@@ -70,12 +62,6 @@ const Navbar = () => {
                 {l.label}
               </NavLink>
             ))}
-            <div className="nav__action">
-              <a className="btn btn-red" href={`mailto:${EMAIL}`}>
-                <MailIcon />
-                Email us
-              </a>
-            </div>
           </nav>
 
           <button
