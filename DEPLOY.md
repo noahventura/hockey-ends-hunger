@@ -1,6 +1,6 @@
-# Deploying hockeyendshunger.com (original site + /v2 preview)
+# Deploying hockeyendshunger.com
 
-Live site: `/var/www/hockeyendshunger.com` on the Linode (logged in as root).
+The live site is `/var/www/hockeyendshunger.com` on the Linode (log in as root). The original site, from before the 2026 redesign, is kept on the `v1-original` branch (see "Going back" below).
 
 ## 1. Build (on the Mac, in this project)
 
@@ -13,9 +13,9 @@ This deletes and rewrites `hockeyendshunger.com/`, the whole deploy:
 
 ```
 hockeyendshunger.com/
-  index.html       original site: /, /about, /previous-events, /upcoming-events, /sponsors
-  v2/index.html    v2 preview:    /v2, /v2/about, /v2/previous-events, /v2/upcoming-events, /v2/sponsors
-  assets/          JS, CSS and images for both (fingerprinted names, no clashes)
+  index.html       the site: /, /about, /previous-events, /upcoming-events, /sponsors
+  v2/index.html    sends old /v2/... preview links to the same page without /v2
+  assets/          JS, CSS and images (fingerprinted names)
   og.jpg  favicon.png  apple-touch-icon.png  hockey-ends-hunger-2026.ics  vite.svg
 ```
 
@@ -31,76 +31,55 @@ cp -a /var/www/hockeyendshunger.com /root/heh-backup-$(date +%F)
 rsync -rtvz hockeyendshunger.com/ root@<linode-ip>:/var/www/hockeyendshunger.com/
 ```
 
-No `--delete`: the old `assets/index-B30Ge4hX.js` and `assets/index-B8TFmbBc.css` stay, so visitors who still have the old page cached don't get a blank screen. Delete those two a couple of weeks after the event.
+No `--delete`: older files in `assets/` stay, so a visitor with an old page cached doesn't get a blank screen. They are harmless. In a few weeks you can clear them out by adding `--delete` to the same command once.
 
 ## 4. Fix permissions (on the server)
-
-The folder and `assets/` are world-writable (green in `ls`). Make everything readable by nginx and writable only by root:
 
 ```bash
 chown -R root:root /var/www/hockeyendshunger.com
 chmod -R u=rwX,go=rX /var/www/hockeyendshunger.com
 ```
 
-## 5. nginx (on the server) — required
+## 5. nginx: nothing to change
 
-The site's config is `/etc/nginx/sites-enabled/hockeyendshunger.com` (a symlink). Its content block (`server_name www.hockeyendshunger.com`) had `try_files $uri $uri/ =404;`, which 404s every route that is not a real file: `/v2/about`, and refreshing on `/about`. Upload first (step 3), then:
+The config set up on 2026-11-25 already does the right thing:
 
-```bash
-cp /etc/nginx/sites-enabled/hockeyendshunger.com /root/heh-nginx-backup.conf
-nano /etc/nginx/sites-enabled/hockeyendshunger.com
-```
+- `location /` answers every route with `index.html`, so a refresh on `/about` works.
+- `location /v2/` answers every old preview link with `v2/index.html`, which redirects it to the same page without `/v2`. For example, `/v2/about` goes to `/about`.
+- `location /assets/` caches build files for a year.
 
-In the third `server { }` block (the one with `root /var/www/hockeyendshunger.com;`), replace the `location / { try_files $uri $uri/ =404; }` block with:
+Optional, later: once nobody uses the old `/v2` links, you can replace the `location /v2/ { ... }` block with a server-side redirect and delete `hockeyendshunger.com/v2/`:
 
 ```nginx
-    # v2 preview: every /v2/... route gets v2's page
     location /v2/ {
-        try_files $uri $uri/ /v2/index.html;
-        add_header Cache-Control "no-cache";
-    }
-
-    # build files have fingerprinted names and never change
-    location /assets/ {
-        try_files $uri =404;
-        add_header Cache-Control "public, max-age=31536000, immutable";
-    }
-
-    # original site: every other route gets its page (also fixes refresh on /about)
-    location / {
-        try_files $uri $uri/ /index.html;
-        add_header Cache-Control "no-cache";
+        rewrite ^/v2/(.*)$ /$1 permanent;
     }
 ```
 
-Leave the two redirect `server` blocks above it as they are.
-
-Check two file types with `grep -E "avif|calendar" /etc/nginx/mime.types`. If either is missing, add it inside the `types { }` block of that file:
-
-```
-    image/avif    avif;
-    text/calendar ics;
-```
-
-Apply: `nginx -t && systemctl reload nginx`
+Then run `nginx -t && systemctl reload nginx`.
 
 ## 6. Check
 
 ```bash
-for p in / /about /v2 /v2/about /v2/sponsors /hockey-ends-hunger-2026.ics; do
+for p in / /about /previous-events /upcoming-events /sponsors /v2/ /hockey-ends-hunger-2026.ics; do
   curl -s -o /dev/null -w "%{http_code} %{content_type}  $p\n" "https://www.hockeyendshunger.com$p"
 done
 ```
 
-Every line should be `200` (`/v2` may be `301`, landing on `/v2/`). Then open `/v2/about` on a phone.
+Every line should be `200`. Then open `https://www.hockeyendshunger.com/v2/about` on a phone. It should land on `/about`.
 
-## Undo
+## Going back
+
+**Fastest: restore the server backup from step 2.**
 
 ```bash
 rsync -a --delete /root/heh-backup-<date>/ /var/www/hockeyendshunger.com/
-cp /root/heh-nginx-backup.conf /etc/nginx/sites-enabled/hockeyendshunger.com && nginx -t && systemctl reload nginx
 ```
 
-## Later: when v2 replaces the original
+**From the repo: the original site lives on the `v1-original` branch.** Its built files are committed in `hockeyendshunger.com/`, so you don't need to build it:
 
-Move `src/v2/*` into `src/` and `v2/index.html` to `index.html` (dropping the `/v2` basename, the `?p=` hand-off and v2's `noindex` tag), remove the `v2` input from `vite.config.js`, and redirect `/v2/*` to `/*` in nginx.
+```bash
+git switch v1-original
+rsync -rtvz hockeyendshunger.com/ root@<linode-ip>:/var/www/hockeyendshunger.com/
+git switch main
+```

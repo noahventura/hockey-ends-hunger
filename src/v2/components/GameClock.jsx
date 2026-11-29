@@ -18,7 +18,7 @@ const live = {
   },
   after: {
     title: 'Thank you',
-    text: 'Thanks to everyone who came out for our fourth year. The totals for the Aurora Food Pantry are coming soon.',
+    text: 'Thanks for coming out to our fourth game. Totals for the Aurora Food Pantry are coming soon.',
   },
 };
 

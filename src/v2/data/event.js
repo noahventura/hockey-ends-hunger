@@ -43,7 +43,7 @@ export const event2026 = {
 export const mapLink = (address) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
-export const sponsorMail = `mailto:${EMAIL}?subject=${encodeURIComponent('Sponsoring Hockey Ends Hunger 2026')}&body=${encodeURIComponent('Hi Hockey Ends Hunger team,\n\nWe would like to talk about sponsoring the 2026 game.\n\nBusiness name:\nContact:\n')}`;
+export const sponsorMail = `mailto:${EMAIL}?subject=${encodeURIComponent('Sponsoring Hockey Ends Hunger')}&body=${encodeURIComponent('Hi Hockey Ends Hunger team,\n\nWe would like to talk about sponsoring next year\'s game.\n\nBusiness name:\nContact:\n')}`;
 
 export const sponsors2025 = [
   'VolpeAlcorn Real Estate Team',

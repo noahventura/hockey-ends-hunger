@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import MobileDock from './components/MobileDock';
 import Home from './components/Home';
 import About from './components/About';
 import PreviousEvents from './components/PreviousEvents';
@@ -24,7 +23,7 @@ function ScrollToTop() {
 
 function App() {
   return (
-    <Router basename="/v2">
+    <Router>
       <ScrollToTop />
       <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
@@ -39,7 +38,6 @@ function App() {
         </Routes>
       </main>
       <Footer />
-      <MobileDock />
     </Router>
   );
 }

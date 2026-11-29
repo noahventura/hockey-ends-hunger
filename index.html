@@ -2,40 +2,43 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      // A /v2/... link answered with this page (servers that send every unknown path here) belongs to the v2 preview.
-      (function (l) {
-        if (/^\/v2(\/|$)/.test(l.pathname) && !/[?&]p=/.test(l.search)) {
-          l.replace('/v2/?p=' + encodeURIComponent(l.pathname.slice(3) + l.search) + l.hash);
-        }
-      })(window.location);
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#00205b" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Primary Meta Tags -->
-    <title>Hockey Ends Hunger</title>
+    <title>Hockey Ends Hunger | Charity hockey game and food drive in Aurora</title>
     <meta name="title" content="Hockey Ends Hunger" />
-    <meta name="description" content="Hockey Ends Hunger is a local not-for-profit dedicated to bringing our community together through hockey while making a real impact in the fight against hunger. Join us in supporting families in need." />
+    <meta name="description" content="Thank you for coming out to our fourth charity hockey game and food drive on November 28, 2026. Every dollar and can goes to the Aurora Food Pantry; the totals are coming soon." />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.hockeyendshunger.com/" />
-    <meta property="og:title" content="Hockey Ends Hunger - Fighting Food Insecurity Through Hockey" />
-    <meta property="og:description" content="Hockey Ends Hunger is a local not-for-profit dedicated to bringing our community together through hockey while making a real impact in the fight against hunger. Join us in supporting families in need." />
-    <meta property="og:image" content="https://www.hockeyendshunger.com/assets/logo-8bzPUbe6.png" />
+    <meta property="og:title" content="Hockey Ends Hunger: thank you for coming out" />
+    <meta property="og:description" content="Our fourth charity game and food drive was November 28, 2026. Everything raised goes to the Aurora Food Pantry; the totals are coming soon." />
+    <meta property="og:image" content="https://www.hockeyendshunger.com/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://www.hockeyendshunger.com/" />
-    <meta property="twitter:title" content="Hockey Ends Hunger - Fighting Food Insecurity Through Hockey" />
-    <meta property="twitter:description" content="Hockey Ends Hunger is a local not-for-profit dedicated to bringing our community together through hockey while making a real impact in the fight against hunger. Join us in supporting families in need." />
-    <meta property="twitter:image" content="https://www.hockeyendshunger.com/assets/logo-8bzPUbe6.png" />
+    <meta property="twitter:title" content="Hockey Ends Hunger: thank you for coming out" />
+    <meta property="twitter:description" content="Our fourth charity game and food drive was November 28, 2026. Everything raised goes to the Aurora Food Pantry; the totals are coming soon." />
+    <meta property="twitter:image" content="https://www.hockeyendshunger.com/og.jpg" />
+
+    <!-- lets the CSS hide reveal-on-scroll content only when the script that shows it will run -->
+    <script>document.documentElement.classList.add('js')</script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/v2/main.jsx"></script>
   </body>
 </html>

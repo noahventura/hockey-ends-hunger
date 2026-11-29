@@ -11,7 +11,7 @@ const reasons = [
   'Support families in need right here in your local community.',
   'Be recognized as a community leader.',
   'Reach local families, players and fans at the game and the after party.',
-  'Help us double our impact in 2026.',
+  'Help us grow our impact next year.',
 ];
 
 const Sponsors = () => {
@@ -23,7 +23,7 @@ const Sponsors = () => {
           <div className="sponsor__text">
             <FitTitle lines={['Sponsor Hockey', 'Ends Hunger']} max={170} />
             <p className="lead measure pretty" data-load style={{ '--d': '320ms' }}>
-              Put your business behind the 2026 game, in front of the players, families and fans who fill the rink and the
+              Put your business behind next year's game, in front of the players, families and fans who fill the rink and the
               after party.
             </p>
             <a className="btn btn-red" href={sponsorMail} data-load style={{ '--d': '420ms' }}>

@@ -27,7 +27,7 @@ const SponsorCall = ({ heading = 'Backed by local business', text, showMore = tr
         )}
       </div>
       <div className="reply__card" data-reveal="drop" style={{ '--tilt': '2deg', '--i': 1 }}>
-        <h3 className="display h-head">Sponsor the 2026 game</h3>
+        <h3 className="display h-head">Sponsor next year's game</h3>
         <p>Put your logo on our posters and event signage, or build a partnership around your business goals.</p>
         <a className="btn btn-navy btn-block" href={sponsorMail}>
           <MailIcon />

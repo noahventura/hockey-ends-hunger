@@ -2,28 +2,20 @@ import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import Edge from './Edge';
 import Picture from './Picture';
-import GameClock from './GameClock';
 import FitTitle from './FitTitle';
-import CalendarMenu from './CalendarMenu';
 import { PosterThumb } from './Poster';
 import { Row } from './Slip';
-import { PinIcon } from './Icons';
+import { MailIcon } from './Icons';
 import { photos } from '../data/photos';
-import { EMAIL, event2026 as ev, mapLink, results, fmt } from '../data/event';
+import { EMAIL, event2026 as ev, results, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
 
 const last = results[results.length - 1];
 
-const Group = ({ heading, children, where }) => (
+const Group = ({ heading, children }) => (
   <div className="sheet-group">
     <h3 className="h-lead">{heading}</h3>
     {children}
-    {where && (
-      <a className="btn btn-ice sheet-group__btn" href={mapLink(`${where.place}, ${where.address}`)} target="_blank" rel="noopener noreferrer">
-        <PinIcon />
-        {where === ev.game ? 'Directions to the rink' : 'Directions to the party'}
-      </a>
-    )}
   </div>
 );
 
@@ -36,15 +28,17 @@ const UpcomingEvents = () => {
           <div className="upcoming__text">
             <FitTitle lines={['November 28']} max={210} />
             <p className="lead measure pretty" data-load style={{ '--d': '300ms' }}>
-              Charity game at 5 PM in Aurora, after party at 7:30 in Newmarket. Everyone is welcome.
+              Thank you to everyone who came to the charity game in Aurora and the after party in Newmarket. The totals for
+              the Aurora Food Pantry are being counted, and we will post them here soon.
             </p>
             <div className="upcoming__clock" data-load style={{ '--d': '420ms' }}>
-              <GameClock />
               <div className="hero__cta">
-                <CalendarMenu />
-                <a className="btn btn-navy" href={mapLink(`${ev.game.place}, ${ev.game.address}`)} target="_blank" rel="noopener noreferrer">
-                  <PinIcon />
-                  Directions to the rink
+                <RouterLink to="/previous-events" viewTransition className="btn btn-red">
+                  See past years
+                </RouterLink>
+                <a className="btn btn-navy" href={`mailto:${EMAIL}`}>
+                  <MailIcon />
+                  Email us
                 </a>
               </div>
             </div>
@@ -63,27 +57,27 @@ const UpcomingEvents = () => {
               <h2 id="details-title" className="display h-head">
                 Game night details
               </h2>
-              <p className="card-sheet__note">Everything on the poster, in one place.</p>
+              <p className="card-sheet__note">How the night ran, from the poster.</p>
 
-              <Group heading="The charity game" where={ev.game}>
+              <Group heading="The charity game">
                 <Row label="When" value={`${ev.dateShort}, 5:00 – 7:00 PM`} />
                 <Row label="Where" value={ev.game.place} />
                 <Row label="Address" value={`${ev.game.street}, Aurora`} />
                 <Row label="Who" value="Everyone is welcome" />
               </Group>
 
-              <Group heading="The after party" where={ev.party}>
+              <Group heading="The after party">
                 <Row label="When" value="7:30 PM until late" />
                 <Row label="Where" value={ev.party.place} />
                 <Row label="Address" value={`${ev.party.street}, Newmarket`} />
                 <Row label="Raffle" value="Drawn at the party" />
               </Group>
 
-              <Group heading="Good to know">
-                <Row label="Food drive" value="Non-perishables" note="Please bring non-perishable food as a donation, and check the best-before dates." />
-                <Row label="Raffle tickets" value="Cash only" note="Sold at the event. Prizes are drawn at the after party." />
-                <Row label="Bring your friends" value="All welcome" />
+              <Group heading="Where it goes">
+                <Row label="Food drive" value="Non-perishables" note="Every can and box collected at the rink." />
+                <Row label="Raffle" value="Drawn at the party" note="Tickets were sold at the event." />
                 <Row label="Proceeds" value="Aurora Food Pantry" note="Every dollar raised and every can collected." />
+                <Row label="2026 totals" value="Being counted" />
               </Group>
 
               <p className="card-sheet__close">
@@ -105,11 +99,11 @@ const UpcomingEvents = () => {
           </figure>
           <div className="lastyear__text">
             <h2 id="lastyear-title" className="display h-head" data-reveal>
-              Last year: {fmt(last.pounds)} lbs
+              2025: {fmt(last.pounds)} lbs
             </h2>
             <p className="pretty" data-reveal style={{ '--i': 1 }}>
-              The 2025 game raised ${fmt(last.dollars)} and filled three wire bins at the Aurora Food Pantry. This year we
-              want to beat it.
+              The 2025 game raised ${fmt(last.dollars)} and filled three wire bins at the Aurora Food Pantry. We will post how
+              2026 compares as soon as it is counted.
             </p>
             <div className="lastyear__pair" data-reveal style={{ '--i': 2 }}>
               <Picture photo={photos.foodTable2025} sizes="(min-width: 1024px) 16vw, 45vw" />

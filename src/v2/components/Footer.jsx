@@ -19,9 +19,9 @@ const Footer = () => {
           <Edge kind="scallop-lg" flip />
           <div className="postcard__body">
             <div className="postcard__message">
-              <h2 className="display h-head">See you at the rink</h2>
+              <h2 className="display h-head">Thanks for coming</h2>
               <p className="lead">
-                {ev.dateLong}. Bring a friend and something for the food drive.
+                Our fourth game was {ev.dateLong}. Totals and photos are coming soon.
               </p>
               <nav className="postcard__nav" aria-label="Footer">
                 <RouterLink to="/" viewTransition className="link">Home</RouterLink>

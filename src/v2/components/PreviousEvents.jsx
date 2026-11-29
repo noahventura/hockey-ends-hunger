@@ -3,12 +3,11 @@ import { Link as RouterLink } from 'react-router-dom';
 import Picture from './Picture';
 import Viewer from './Viewer';
 import RollingFigure from './RollingFigure';
-import CalendarMenu from './CalendarMenu';
 import FitTitle from './FitTitle';
 import { Slip, SlipTotal, Row } from './Slip';
 import { ExpandIcon } from './Icons';
 import { photos, gallery2024, gallery2025 } from '../data/photos';
-import { results, totals, fmt } from '../data/event';
+import { EMAIL, results, totals, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
 
 const years = [
@@ -133,16 +132,18 @@ const PreviousEvents = () => {
       <section className="section ground-red on-red next" aria-labelledby="next-title">
         <div className="wrap next__inner">
           <h2 id="next-title" className="display h-display" data-reveal>
-            2026 is next
+            2026 is in the books
           </h2>
           <p className="lead" data-reveal style={{ '--i': 1 }}>
-            Saturday, November 28. Help make our fourth year the biggest one yet.
+            Thank you for coming out on November 28. Photos and totals from our fourth year are coming soon.
           </p>
           <div className="next__cta" data-reveal style={{ '--i': 2 }}>
             <RouterLink to="/upcoming-events" viewTransition className="btn btn-paper">
               See the Nov 28 details
             </RouterLink>
-            <CalendarMenu className="btn btn-navy" up />
+            <a className="btn btn-navy" href={`mailto:${EMAIL}`}>
+              Email us
+            </a>
           </div>
         </div>
       </section>

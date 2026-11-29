@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, Link as RouterLink, useLocation } from 'react-router-dom';
 import logoWhite from '../../images/logowhite.png';
-import CalendarMenu from './CalendarMenu';
 import Stripe from './Stripe';
 import { useOverlay } from '../lib/useOverlay';
-import { event2026 as ev, mapLink } from '../data/event';
-import { PinIcon } from './Icons';
+import { EMAIL } from '../data/event';
+import { MailIcon } from './Icons';
 import { links } from '../data/nav';
 
 const Menu = ({ open, onClose }) => {
@@ -34,18 +33,15 @@ const Menu = ({ open, onClose }) => {
       <div className="menu__foot">
         <Stripe variant="thin" style={{ '--stripe-ink': 'var(--color-paper)', '--stripe-paper': 'var(--color-navy)' }} />
         <p className="lead" style={{ marginTop: 12 }}>
-          {ev.dateLong}
+          Thank you for coming out on November&nbsp;28.
           <br />
-          5 PM at the {ev.game.place}
+          Totals and photos are coming soon.
         </p>
         {open && (
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: '1fr 1fr' }}>
-            <CalendarMenu className="btn btn-red btn-block" label="Calendar" up />
-            <a className="btn btn-paper" href={mapLink(`${ev.game.place}, ${ev.game.address}`)} target="_blank" rel="noopener noreferrer">
-              <PinIcon />
-              Directions
-            </a>
-          </div>
+          <a className="btn btn-red btn-block" href={`mailto:${EMAIL}`}>
+            <MailIcon />
+            Email us
+          </a>
         )}
       </div>
     </div>
@@ -75,7 +71,10 @@ const Navbar = () => {
               </NavLink>
             ))}
             <div className="nav__action">
-              <CalendarMenu className="btn btn-red" right />
+              <a className="btn btn-red" href={`mailto:${EMAIL}`}>
+                <MailIcon />
+                Email us
+              </a>
             </div>
           </nav>
 

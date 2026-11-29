@@ -3,23 +3,22 @@ import { Link as RouterLink } from 'react-router-dom';
 import Stripe from './Stripe';
 import Edge from './Edge';
 import Picture from './Picture';
-import GameClock from './GameClock';
-import CalendarMenu from './CalendarMenu';
 import RollingFigure from './RollingFigure';
 import Viewer from './Viewer';
 import SponsorCall from './SponsorCall';
 import { PosterModal } from './Poster';
 import { useViewTransitionState } from '../lib/useViewTransitionState';
 import { Slip, SlipGroup, SlipTotal, Row } from './Slip';
-import { MailIcon, PinIcon } from './Icons';
+import { MailIcon } from './Icons';
 import logo from '../../images/logo.png';
 import { photos } from '../data/photos';
-import { EMAIL, event2026 as ev, mapLink, results, totals, fmt } from '../data/event';
+import { EMAIL, event2026 as ev, results, totals, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
 import { useFitText } from '../lib/useFitText';
 import { prefersReducedMotion } from '../lib/useOverlay';
 
-const heroSlides = [photos.groupIce2025, photos.faceoff2025, photos.team2024, photos.mayorFood2025];
+// pictures that crop cleanly on a phone (the faceoff photo cuts the centre-ice logo in half, so it stays in the gallery)
+const heroSlides = [photos.groupIce2025, photos.team2024, photos.mayorFood2025, photos.foodBins2025];
 
 // the rink photo: four pictures crossfade slowly, each drifting a little while it holds
 const HeroPhoto = () => {
@@ -50,7 +49,6 @@ const HeroPhoto = () => {
           <Picture photo={p} sizes="(min-width: 1024px) 50vw, 100vw" priority={n === 0} />
         </div>
       ))}
-      <GameClock className="clock--board" />
       <figcaption className="hero__caption">{heroSlides[on].caption}</figcaption>
     </figure>
   );
@@ -72,30 +70,30 @@ const Hero = () => {
                 <span className="load-line"><span style={{ '--i': 1 }}>Hunger</span></span>
               </h1>
               <p className="h-lead hero__when" data-load style={{ '--d': '360ms' }}>
-                Charity game and food drive
+                Thank you for coming out
                 <br />
-                Saturday, November 28 at 5&nbsp;PM
+                to our fourth game on November&nbsp;28
               </p>
             </div>
             <div className="hero__lower">
             <p className="measure-wide pretty" data-load style={{ '--d': '440ms' }}>
-              Our fourth year at the {ev.game.place}, with the after party to follow in Newmarket. Bring a non-perishable
-              item; every dollar and every can goes to the Aurora Food Pantry.
+              To everyone who played, cheered, brought groceries, bought raffle tickets and volunteered: thank you. We are
+              counting the food and money for the Aurora Food Pantry now, and we will post the totals and photos here soon.
             </p>
             <div className="hero__actions" data-load style={{ '--d': '520ms' }}>
               <div className="hero__cta">
-                <a href="#the-night" className="btn btn-red">
-                  See the schedule
+                <RouterLink to="/previous-events" viewTransition className="btn btn-red">
+                  See past years
+                </RouterLink>
+                <a className="btn btn-ice" href={`mailto:${EMAIL}`}>
+                  <MailIcon />
+                  Email us
                 </a>
-                <CalendarMenu className="btn btn-ice" />
               </div>
               <div className="hero__links">
                 <button type="button" className="link link-btn" onClick={() => setPosterOpen(true)}>
-                  See the poster
+                  See the 2026 poster
                 </button>
-                <a className="link" href={mapLink(`${ev.game.place}, ${ev.game.address}`)} target="_blank" rel="noopener noreferrer">
-                  Directions to the rink
-                </a>
               </div>
             </div>
             </div>
@@ -112,23 +110,20 @@ const Night = () => (
     <div className="wrap grid12">
       <div className="night__intro">
         <h2 id="night-title" className="display h-head" data-reveal>
-          One night, two stops
+          Thank you for coming
         </h2>
         <p className="lead measure pretty" data-reveal style={{ '--i': 1 }}>
-          Watch the game in Aurora, then head to Main Street in Newmarket for the after party and the raffle. Everyone is
-          welcome at both.
+          Our fourth game is in the books. Thank you to the players, everyone in the stands, the volunteers at the food
+          table, our sponsors, the {ev.game.place} and {ev.party.place} for hosting the after party.
         </p>
         <div className="bring" data-reveal style={{ '--i': 2 }}>
-          <h3 className="h-lead">What to bring</h3>
+          <h3 className="h-lead">Coming soon</h3>
           <ul>
             <li>
-              <strong>Non-perishable food</strong> for the food drive. Please check the best-before dates.
+              <strong>The 2026 totals:</strong> money raised and food collected for the Aurora Food Pantry.
             </li>
             <li>
-              <strong>Cash</strong> for raffle tickets, sold at the event and drawn at the after party.
-            </li>
-            <li>
-              <strong>Your friends.</strong> More people in the stands means more food on the shelves.
+              <strong>Photos</strong> from the game and the after party.
             </li>
           </ul>
         </div>
@@ -139,21 +134,12 @@ const Night = () => (
         <SlipGroup heading={`${ev.game.place}, Aurora`}>
           <Row label="Puck drop" value="5:00 PM" />
           <Row label="Final buzzer" value="7:00 PM" />
-          <a className="slip__map link small" href={mapLink(`${ev.game.place}, ${ev.game.address}`)} target="_blank" rel="noopener noreferrer">
-            <PinIcon />
-            {ev.game.street}
-          </a>
         </SlipGroup>
         <SlipGroup heading={`${ev.party.place}, Newmarket`}>
           <Row label="After party" value="7:30 PM" />
           <Row label="Raffle draw" value="At the party" />
-          <Row label="Last call" value="Late" />
-          <a className="slip__map link small" href={mapLink(`${ev.party.place}, ${ev.party.address}`)} target="_blank" rel="noopener noreferrer">
-            <PinIcon />
-            {ev.party.street}
-          </a>
         </SlipGroup>
-        <SlipTotal label="Every dollar and can" value="Aurora Food Pantry" />
+        <SlipTotal label="2026 totals" value="Being counted" />
       </Slip>
     </div>
   </section>
@@ -193,7 +179,7 @@ const Numbers = () => (
         </SlipGroup>
         <SlipTotal label="Food collected" value={`${fmt(totals.pounds)} lbs`} />
         <p className="slip__foot small">
-          Each year raised a little over these amounts. The 2026 game is counted on November 28.
+          Each year raised a little over these amounts. The 2026 totals are being counted and will be added here soon.
         </p>
       </Slip>
     </div>
@@ -273,8 +259,9 @@ const Letter = () => (
               the year before.
             </p>
             <p>
-              This is our fourth year. Come watch, bring a bag of groceries, stay for the after party and buy a few raffle
-              tickets. All of it goes to families who need it, right here at home.
+              Our fourth year was Saturday, November 28. Thank you to everyone who came out, brought a bag of groceries,
+              stayed for the after party and bought raffle tickets. All of it goes to families who need it, right here at
+              home.
             </p>
           </div>
           <p className="letter__sign">
@@ -285,7 +272,7 @@ const Letter = () => (
         <div className="stub">
           <Edge kind="perf" color="var(--color-ice)" />
           <div className="stub__body">
-            <p>Questions, or want to help out on the night?</p>
+            <p>Questions, or want to get involved next year?</p>
             <a className="btn btn-navy" href={`mailto:${EMAIL}`}>
               <MailIcon />
               Email us
