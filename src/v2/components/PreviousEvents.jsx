@@ -9,6 +9,7 @@ import { ExpandIcon } from './Icons';
 import { photos, gallery2024, gallery2025, gallery2026 } from '../data/photos';
 import { results, totals, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
+import { useOffseason } from '../lib/season';
 
 const years = [
   {
@@ -102,6 +103,7 @@ const Year = ({ y, flip, ground }) => (
 
 const PreviousEvents = () => {
   useReveal();
+  const offseason = useOffseason();
   return (
     <>
       <section className="page-head ground-ice" aria-labelledby="page-title">
@@ -140,14 +142,16 @@ const PreviousEvents = () => {
       <section className="section ground-red on-red next" aria-labelledby="next-title">
         <div className="wrap next__inner">
           <h2 id="next-title" className="display h-display" data-reveal>
-            2026 is in the books
+            {offseason ? 'Our most recent game' : '2026 is in the books'}
           </h2>
           <p className="lead" data-reveal style={{ '--i': 1 }}>
-            Thank you for coming out on November 28: $7,000 raised and 3,063 pounds of food collected, the biggest year in our history.
+            {offseason
+              ? 'November 28, 2026: $7,000 raised and 3,063 pounds of food collected, the biggest year in our history.'
+              : 'Thank you for coming out on November 28: $7,000 raised and 3,063 pounds of food collected, the biggest year in our history.'}
           </p>
           <div className="next__cta" data-reveal style={{ '--i': 2 }}>
             <RouterLink to="/upcoming-events" viewTransition className="btn btn-paper">
-              See the Nov 28 details
+              {offseason ? 'See the 2026 game details' : 'See the Nov 28 details'}
             </RouterLink>
           </div>
         </div>

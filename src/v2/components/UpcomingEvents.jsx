@@ -8,6 +8,7 @@ import { Row } from './Slip';
 import { photos } from '../data/photos';
 import { event2026 as ev, result2026 as last, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
+import { useOffseason } from '../lib/season';
 
 const Group = ({ heading, children }) => (
   <div className="sheet-group">
@@ -18,6 +19,7 @@ const Group = ({ heading, children }) => (
 
 const UpcomingEvents = () => {
   useReveal();
+  const offseason = useOffseason();
   return (
     <>
       <section className="page-head ground-ice" aria-labelledby="page-title">
@@ -25,7 +27,7 @@ const UpcomingEvents = () => {
           <div className="upcoming__text">
             <FitTitle lines={['November 28']} max={210} />
             <p className="lead measure pretty" data-load style={{ '--d': '300ms' }}>
-              Thank you to everyone who came to the charity game in Aurora and the after party in Newmarket. Together we raised
+              {offseason ? 'Our most recent game, on November 28, 2026: the charity game in Aurora and the after party in Newmarket.' : 'Thank you to everyone who came to the charity game in Aurora and the after party in Newmarket.'} Together we raised
               ${fmt(last.dollars)} and collected {fmt(last.pounds)} pounds of food for the Aurora Food Pantry.
             </p>
             <div className="upcoming__clock" data-load style={{ '--d': '420ms' }}>

@@ -3,7 +3,8 @@ import { Link as RouterLink } from 'react-router-dom';
 import Edge from './Edge';
 import Stripe from './Stripe';
 import Picture from './Picture';
-import { links } from '../data/nav';
+import { linksFor } from '../data/nav';
+import { useOffseason } from '../lib/season';
 import { photos } from '../data/photos';
 import { NFP, event2026 as ev, mapLink } from '../data/event';
 import { useFitText } from '../lib/useFitText';
@@ -11,6 +12,8 @@ import { useFitText } from '../lib/useFitText';
 // the back of the postcard, then the name across the full width
 const Footer = () => {
   const nameRef = useFitText();
+  const offseason = useOffseason();
+  const links = linksFor(offseason);
   return (
     <footer className="site-footer ground-navy on-dark">
       <Stripe variant="hem" style={{ '--stripe-ink': 'var(--color-navy)', '--stripe-paper': 'var(--color-paper)' }} />
@@ -19,9 +22,11 @@ const Footer = () => {
           <Edge kind="scallop-lg" flip />
           <div className="postcard__body">
             <div className="postcard__message">
-              <h2 className="display h-head">Thanks for coming</h2>
+              <h2 className="display h-head">{offseason ? 'Thanks for your support' : 'Thanks for coming'}</h2>
               <p className="lead">
-                Our fourth game, on {ev.dateLong}, raised $7,000 and collected 3,063 pounds of food for the Aurora Food Pantry.
+                {offseason
+                  ? 'Every dollar raised and every can collected goes to the Aurora Food Pantry. Our most recent game raised $7,000 and collected 3,063 pounds of food.'
+                  : `Our fourth game, on ${ev.dateLong}, raised $7,000 and collected 3,063 pounds of food for the Aurora Food Pantry.`}
               </p>
               <nav className="postcard__nav" aria-label="Footer">
                 <RouterLink to="/" viewTransition className="link">Home</RouterLink>
@@ -32,10 +37,11 @@ const Footer = () => {
                 ))}
               </nav>
             </div>
-            <div className="postcard__address">
+            <div className={`postcard__address${offseason ? ' postcard__address--stamp' : ''}`}>
               <div className="postcard__stamp" aria-hidden="true">
                 <Picture photo={photos.trio2024} alt="" sizes="96px" />
               </div>
+              {!offseason && (
               <ul>
                 <li>
                   <a className="link" href={mapLink(`${ev.game.place}, ${ev.game.address}`)} target="_blank" rel="noopener noreferrer">
@@ -50,6 +56,7 @@ const Footer = () => {
                   <span>{ev.party.street}, Newmarket</span>
                 </li>
               </ul>
+              )}
             </div>
           </div>
           <div className="postcard__foot">

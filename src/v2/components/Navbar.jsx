@@ -3,10 +3,13 @@ import { NavLink, Link as RouterLink, useLocation } from 'react-router-dom';
 import logoWhite from '../../images/logowhite.png';
 import Stripe from './Stripe';
 import { useOverlay } from '../lib/useOverlay';
-import { links } from '../data/nav';
+import { linksFor } from '../data/nav';
+import { useOffseason } from '../lib/season';
 
 const Menu = ({ open, onClose }) => {
   const ref = useOverlay(open, onClose);
+  const offseason = useOffseason();
+  const links = linksFor(offseason);
   return (
     <div ref={ref} id="site-menu" className="menu on-dark" data-open={open} aria-hidden={!open}>
       <nav aria-label="Main">
@@ -31,9 +34,15 @@ const Menu = ({ open, onClose }) => {
       <div className="menu__foot">
         <Stripe variant="thin" style={{ '--stripe-ink': 'var(--color-paper)', '--stripe-paper': 'var(--color-navy)' }} />
         <p className="lead" style={{ marginTop: 12 }}>
-          Thank you for coming out on November&nbsp;28.
-          <br />
-          $7,000 raised and 3,063 lbs of food collected.
+          {offseason ? (
+            'Every dollar raised and every can collected goes to the Aurora Food Pantry.'
+          ) : (
+            <>
+              Thank you for coming out on November&nbsp;28.
+              <br />
+              $7,000 raised and 3,063 lbs of food collected.
+            </>
+          )}
         </p>
       </div>
     </div>
@@ -42,6 +51,7 @@ const Menu = ({ open, onClose }) => {
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const links = linksFor(useOffseason());
   const { pathname } = useLocation();
 
   // close the menu when the route changes (back button included)

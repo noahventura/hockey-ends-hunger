@@ -15,6 +15,7 @@ import { event2026 as ev, results, result2026 as r26, totals, fmt } from '../dat
 import { useReveal } from '../lib/useReveal';
 import { useFitText } from '../lib/useFitText';
 import { prefersReducedMotion } from '../lib/useOverlay';
+import { useOffseason } from '../lib/season';
 
 // this year's night, start to finish: the teams, the food table, the pantry, the MVP
 const heroSlides = [photos.team2026, photos.foodTable2026, photos.pantryDropoff2026, photos.mvp2026];
@@ -63,6 +64,7 @@ const HeroPhoto = () => {
 const Hero = () => {
   const [posterOpen, setPosterOpen] = useViewTransitionState(false);
   const titleRef = useFitText({ max: 200 });
+  const offseason = useOffseason();
   return (
     <section className="hero on-dark" aria-labelledby="hero-title">
       <div className="hero__inner">
@@ -76,15 +78,26 @@ const Hero = () => {
                 <span className="load-line"><span style={{ '--i': 1 }}>Hunger</span></span>
               </h1>
               <p className="h-lead hero__when" data-load style={{ '--d': '360ms' }}>
-                ${fmt(r26.dollars)} raised, {fmt(r26.pounds)}&nbsp;lbs of food
-                <br />
-                Our biggest year yet
+                {offseason ? (
+                  <>
+                    Charity hockey and a food drive
+                    <br />
+                    for the Aurora Food Pantry
+                  </>
+                ) : (
+                  <>
+                    ${fmt(r26.dollars)} raised, {fmt(r26.pounds)}&nbsp;lbs of food
+                    <br />
+                    Our biggest year yet
+                  </>
+                )}
               </p>
             </div>
             <div className="hero__lower">
             <p className="measure-wide pretty" data-load style={{ '--d': '440ms' }}>
-              That is what our fourth game on November 28 raised for the Aurora Food Pantry. To everyone who played, cheered,
-              brought groceries, bought raffle tickets and volunteered: thank you.
+              {offseason
+                ? `Every year we put two teams on the ice and fill the stands for families in Aurora. Our most recent game, in November 2026, raised $${fmt(r26.dollars)} and collected ${fmt(r26.pounds)} pounds of food for the Aurora Food Pantry.`
+                : 'That is what our fourth game on November 28 raised for the Aurora Food Pantry. To everyone who played, cheered, brought groceries, bought raffle tickets and volunteered: thank you.'}
             </p>
             <div className="hero__actions" data-load style={{ '--d': '520ms' }}>
               <div className="hero__cta">
@@ -95,11 +108,13 @@ const Hero = () => {
                   Our story
                 </RouterLink>
               </div>
-              <div className="hero__links">
-                <button type="button" className="link link-btn" onClick={() => setPosterOpen(true)}>
-                  See the 2026 poster
-                </button>
-              </div>
+              {!offseason && (
+                <div className="hero__links">
+                  <button type="button" className="link link-btn" onClick={() => setPosterOpen(true)}>
+                    See the 2026 poster
+                  </button>
+                </div>
+              )}
             </div>
             </div>
           </div>
@@ -110,14 +125,17 @@ const Hero = () => {
   );
 };
 
-const Night = () => (
+const Night = () => {
+  const offseason = useOffseason();
+  return (
   <section id="the-night" className="section ground-ice night" aria-labelledby="night-title">
     <div className="wrap grid12">
       <div className="night__intro">
         <h2 id="night-title" className="display h-head" data-reveal>
-          Our biggest year yet
+          {offseason ? 'Our most recent game' : 'Our biggest year yet'}
         </h2>
         <p className="lead measure pretty" data-reveal style={{ '--i': 1 }}>
+          {offseason && 'Our fourth game, on November 28, 2026, was our biggest yet. '}
           Thank you to the players, everyone in the stands, the volunteers at the food table, our sponsors, the{' '}
           {ev.game.place} and {ev.party.place} for hosting the after party.
         </p>
@@ -138,7 +156,7 @@ const Night = () => (
       </div>
 
       <Slip className="night__slip" data-reveal="drop" style={{ '--tilt': '-1deg', '--i': 1 }}>
-        <p className="slip__title">Game night, {ev.dateShort}</p>
+        <p className="slip__title">{offseason ? 'Game night, Nov 28, 2026' : `Game night, ${ev.dateShort}`}</p>
         <SlipGroup heading={`${ev.game.place}, Aurora`}>
           <Row label="Puck drop" value="5:00 PM" />
           <Row label="Final buzzer" value="7:00 PM" />
@@ -155,6 +173,7 @@ const Night = () => (
     </div>
   </section>
 );
+};
 
 const Numbers = () => (
   <section className="section ground-navy on-dark numbers" aria-labelledby="numbers-title">

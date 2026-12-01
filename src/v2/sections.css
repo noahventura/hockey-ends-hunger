@@ -144,6 +144,8 @@
 .postcard__nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 28px; }
 .postcard__nav .link { min-height: 40px; display: inline-flex; align-items: center; }
 .postcard__address { position: relative; }
+/* off-season: no venue list, so the address side is just the stamp; give it room */
+.postcard__address--stamp { min-height: 110px; }
 .postcard__address ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .postcard__address li { display: flex; flex-direction: column; padding-right: 96px; }
 .postcard__address span { color: var(--color-ink-soft); }
