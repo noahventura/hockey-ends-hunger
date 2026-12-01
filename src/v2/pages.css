@@ -222,3 +222,12 @@
   .partner__why { grid-column: 1 / 7; }
   .partner__options { grid-column: 8 / 13; }
 }
+
+/* Nov 28 page: a quiet cue that the details continue below */
+.scroll-cue { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; font-weight: 700; color: var(--color-navy); text-decoration: none; }
+.scroll-cue svg { flex: none; }
+@media (hover: hover) and (pointer: fine) { .scroll-cue:hover span { text-decoration: underline; text-underline-offset: 0.2em; } }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue svg { animation: cue-bob 1.8s var(--ease-in-out, ease-in-out) infinite; }
+}
+@keyframes cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }

@@ -33,7 +33,7 @@ const Menu = ({ open, onClose }) => {
         <p className="lead" style={{ marginTop: 12 }}>
           Thank you for coming out on November&nbsp;28.
           <br />
-          $7,000 and 3,063 lbs of food raised.
+          $7,000 raised and 3,063 lbs of food collected.
         </p>
       </div>
     </div>

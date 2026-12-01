@@ -143,7 +143,7 @@ const PreviousEvents = () => {
             2026 is in the books
           </h2>
           <p className="lead" data-reveal style={{ '--i': 1 }}>
-            Thank you for coming out on November 28: $7,000 and 3,063 pounds of food, the biggest year in our history.
+            Thank you for coming out on November 28: $7,000 raised and 3,063 pounds of food collected, the biggest year in our history.
           </p>
           <div className="next__cta" data-reveal style={{ '--i': 2 }}>
             <RouterLink to="/upcoming-events" viewTransition className="btn btn-paper">

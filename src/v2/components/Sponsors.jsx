@@ -2,14 +2,13 @@ import React from 'react';
 import Picture from './Picture';
 import FitTitle from './FitTitle';
 import { photos } from '../data/photos';
-import { sponsors2025, NFP } from '../data/event';
+import { sponsors2025, results, NFP, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
 
-const benefits = [
-  'Your logo on our posters and event signage.',
-  'Your name on the sponsor banner at the rink, beside the food drive table.',
-  'Recognition in front of the players, families and fans at the game and the after party.',
-  'A direct part in feeding local families through the Aurora Food Pantry.',
+const goes = [
+  'Every dollar raised and every can collected goes to the Aurora Food Pantry.',
+  'The food is weighed in at the pantry and goes to families who need it, right here at home.',
+  `Hockey Ends Hunger is a registered not-for-profit, NFP# ${NFP}.`,
 ];
 
 const Sponsors = () => {
@@ -21,11 +20,11 @@ const Sponsors = () => {
           <div className="sponsor__text">
             <FitTitle lines={['Backed by', 'local business']} max={170} />
             <p className="lead measure pretty" data-load style={{ '--d': '320ms' }}>
-              Local businesses help put every Hockey Ends Hunger game on the ice. Here is what sponsoring includes, where the
-              money goes, and who backed us in 2025.
+              Local businesses help put every Hockey Ends Hunger game on the ice. Here are the businesses that backed us, and
+              where the money goes.
             </p>
             <a className="link" href="#partner-title" data-load style={{ '--d': '420ms' }}>
-              What sponsors get
+              Where the money goes
             </a>
           </div>
           <figure className="sponsor__photo" data-load="open">
@@ -64,10 +63,10 @@ const Sponsors = () => {
         <div className="wrap grid12">
           <div className="partner__why">
             <h2 id="partner-title" className="display h-head" data-reveal>
-              What sponsors get
+              Where it all goes
             </h2>
             <ul className="partner__list">
-              {benefits.map((r, i) => (
+              {goes.map((r, i) => (
                 <li key={r} className="lead" data-reveal style={{ '--i': i + 1 }}>
                   {r}
                 </li>
@@ -76,23 +75,16 @@ const Sponsors = () => {
           </div>
           <div className="partner__options">
             <h3 className="h-lead" data-reveal>
-              Ways to sponsor
+              Year by year
             </h3>
-            <div className="option tone-0" data-reveal style={{ '--i': 1 }}>
-              <p className="display option__name">Event sponsorship</p>
-              <p>Your company logo on our posters and event signage, and your name on the banner at the rink.</p>
-            </div>
-            <div className="option tone-1" data-reveal style={{ '--i': 2 }}>
-              <p className="display option__name">Custom partnership</p>
-              <p>A partnership built around a business's own goals, beyond the posters and signage.</p>
-            </div>
-            <div className="option tone-3" data-reveal style={{ '--i': 3 }}>
-              <p className="display option__name">Where the money goes</p>
-              <p>
-                All proceeds from the game go to the Aurora Food Pantry. Hockey Ends Hunger is a registered not-for-profit,
-                NFP#&nbsp;{NFP}.
-              </p>
-            </div>
+            {[...results].reverse().map((r, i) => (
+              <div key={r.year} className={`option tone-${['0', '1', '3'][i % 3]}`} data-reveal style={{ '--i': i + 1 }}>
+                <p className="display option__name">{r.year}</p>
+                <p>
+                  ${fmt(r.dollars)} raised and {fmt(r.pounds)} pounds of food for the Aurora Food Pantry.
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -26,7 +26,7 @@ const UpcomingEvents = () => {
             <FitTitle lines={['November 28']} max={210} />
             <p className="lead measure pretty" data-load style={{ '--d': '300ms' }}>
               Thank you to everyone who came to the charity game in Aurora and the after party in Newmarket. Together we raised
-              ${fmt(last.dollars)} and {fmt(last.pounds)} pounds of food for the Aurora Food Pantry.
+              ${fmt(last.dollars)} and collected {fmt(last.pounds)} pounds of food for the Aurora Food Pantry.
             </p>
             <div className="upcoming__clock" data-load style={{ '--d': '420ms' }}>
               <div className="hero__cta">
@@ -34,6 +34,12 @@ const UpcomingEvents = () => {
                   See past years
                 </RouterLink>
               </div>
+              <a className="scroll-cue" href="#details">
+                <span>Game night details</span>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true">
+                  <path d="M12 4v15M5 13l7 7 7-7" />
+                </svg>
+              </a>
             </div>
           </div>
           <div className="upcoming__poster" data-load style={{ '--d': '200ms' }}>
@@ -42,7 +48,7 @@ const UpcomingEvents = () => {
         </div>
       </section>
 
-      <section className="section ground-navy on-dark details" aria-labelledby="details-title">
+      <section id="details" className="section ground-navy on-dark details" aria-labelledby="details-title">
         <div className="wrap">
           <div className="card-sheet" data-reveal>
             <Edge kind="scallop" flip />
@@ -50,7 +56,6 @@ const UpcomingEvents = () => {
               <h2 id="details-title" className="display h-head">
                 Game night details
               </h2>
-              <p className="card-sheet__note">How the night ran, from the poster.</p>
 
               <Group heading="The charity game">
                 <Row label="When" value={`${ev.dateShort}, 5:00 – 7:00 PM`} />

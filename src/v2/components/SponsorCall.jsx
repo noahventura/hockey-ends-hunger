@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-import { sponsors2025 } from '../data/event';
+import { sponsors2025, result2026, fmt } from '../data/event';
 
 // the reply card: a printed card lying on a red field, cropped by the section's edge
 const SponsorCall = ({ heading = 'Backed by local business', text, showMore = true }) => (
@@ -26,14 +26,14 @@ const SponsorCall = ({ heading = 'Backed by local business', text, showMore = tr
         )}
       </div>
       <div className="reply__card" data-reveal="drop" style={{ '--tilt': '2deg', '--i': 1 }}>
-        <h3 className="display h-head">What sponsors get</h3>
+        <h3 className="display h-head">Where it all goes</h3>
         <p>
-          Their logo on our posters and event signage, and their name on the banner at the rink, in front of the players,
-          families and fans at the game and the after party.
+          Every dollar raised and every can collected goes to the Aurora Food Pantry. In 2026 that was{' '}
+          ${fmt(result2026.dollars)} raised and {fmt(result2026.pounds)} pounds of food.
         </p>
         {showMore && (
           <RouterLink to="/sponsors" viewTransition className="link">
-            More about sponsoring
+            Meet our sponsors
           </RouterLink>
         )}
       </div>

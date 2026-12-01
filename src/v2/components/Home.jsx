@@ -76,7 +76,7 @@ const Hero = () => {
                 <span className="load-line"><span style={{ '--i': 1 }}>Hunger</span></span>
               </h1>
               <p className="h-lead hero__when" data-load style={{ '--d': '360ms' }}>
-                ${fmt(r26.dollars)} and {fmt(r26.pounds)}&nbsp;lbs of food
+                ${fmt(r26.dollars)} raised, {fmt(r26.pounds)}&nbsp;lbs of food
                 <br />
                 Our biggest year yet
               </p>
@@ -270,7 +270,7 @@ const Letter = () => (
               the year before.
             </p>
             <p>
-              Our fourth year, on November 28, was our biggest: ${fmt(r26.dollars)} and {fmt(r26.pounds)} pounds of food.
+              Our fourth year, on November 28, was our biggest: ${fmt(r26.dollars)} raised and {fmt(r26.pounds)} pounds of food collected.
               Thank you to everyone who came out, brought a bag of groceries, stayed for the after party and bought raffle
               tickets. All of it goes to families who need it, right here at home.
             </p>

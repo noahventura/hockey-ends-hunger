@@ -21,7 +21,7 @@ const Footer = () => {
             <div className="postcard__message">
               <h2 className="display h-head">Thanks for coming</h2>
               <p className="lead">
-                Our fourth game, on {ev.dateLong}, raised $7,000 and 3,063 pounds of food for the Aurora Food Pantry.
+                Our fourth game, on {ev.dateLong}, raised $7,000 and collected 3,063 pounds of food for the Aurora Food Pantry.
               </p>
               <nav className="postcard__nav" aria-label="Footer">
                 <RouterLink to="/" viewTransition className="link">Home</RouterLink>
