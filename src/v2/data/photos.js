@@ -10,10 +10,55 @@ import team2024 from '../../images/rink.jpg?w=480;800;1200;1800&format=avif;webp
 import trio2024 from '../../images/group.jpg?w=480;800;960&format=avif;webp;jpg&as=picture';
 import faceoff2024 from '../../images/handshake.jpg?w=480;800;960&format=avif;webp;jpg&as=picture';
 import volunteers2024 from '../../images/charity.jpg?w=480;800;1200;1800&format=avif;webp;jpg&as=picture';
+import team2026 from '../../images/2026/team_ice.jpg?w=480;800;1200;1600&format=avif;webp;jpg&as=picture';
+import mvp2026 from '../../images/2026/mvp.jpg?w=480;800;1200;1600&format=avif;webp;jpg&as=picture';
+import foodTable2026 from '../../images/2026/food_table.jpg?w=480;800;1200;1600&format=avif;webp;jpg&as=picture';
+import pantryDropoff2026 from '../../images/2026/pantry_dropoff.jpg?w=480;800;1200;1600&format=avif;webp;jpg&as=picture';
+import pantryScale2026 from '../../images/2026/pantry_scale.jpg?w=480;800;1200;1600&format=avif;webp;jpg&as=picture';
 import poster2026 from '../../images/2026/poster.jpg?w=480;800;1093&format=avif;webp;jpg&as=picture';
 
 // `pos` is the object-position that keeps the faces in frame when the photo is cropped
 export const photos = {
+  team2026: {
+    pic: team2026,
+    year: '2026',
+    title: 'Team photo',
+    caption: 'Both teams on the ice after the 2026 game',
+    alt: 'Hockey Ends Hunger 2026 players from both teams, in white and blue jerseys, posing together at centre ice after the game',
+    pos: '50% 62%',
+  },
+  mvp2026: {
+    pic: mvp2026,
+    year: '2026',
+    title: 'Player of the Game',
+    caption: 'The game MVP with the Player of the Game plaque, the Frank Antonini Memorial Award',
+    alt: 'Four men at the after party, one holding the Player of the Game plaque, the Frank Antonini Memorial Award',
+    pos: '50% 40%',
+  },
+  foodTable2026: {
+    pic: foodTable2026,
+    year: '2026',
+    title: 'Food drive table',
+    caption: 'The food drive table at the rink, surrounded by donations',
+    alt: 'Volunteers behind the 2026 food drive table at the Aurora Recreation Complex, with bags of donated food in front and an Aurora Food Pantry donation sign',
+    pos: '50% 55%',
+  },
+  pantryDropoff2026: {
+    pic: pantryDropoff2026,
+    year: '2026',
+    title: 'Delivered',
+    caption: 'Pallets of donations at the Aurora Food Pantry',
+    alt: 'Two pallets stacked with cans, boxes and bags of donated food in the Aurora Food Pantry warehouse, under a thank-you sign',
+    pos: '50% 60%',
+  },
+  pantryScale2026: {
+    pic: pantryScale2026,
+    year: '2026',
+    title: 'Weighed in',
+    caption: 'Weighing the 2026 donations at the Aurora Food Pantry',
+    alt: 'Four men beside pallets of donated food and a pallet scale at the Aurora Food Pantry',
+    pos: '50% 50%',
+  },
   groupIce2025: {
     pic: groupIce2025,
     year: '2025',
@@ -101,5 +146,6 @@ export const poster = {
   alt: 'Poster for the 4th annual Hockey Ends Hunger food drive, charity game and after party on Saturday, November 28, 2026',
 };
 
+export const gallery2026 = ['team2026', 'foodTable2026', 'pantryDropoff2026', 'pantryScale2026', 'mvp2026'].map((k) => photos[k]);
 export const gallery2025 = ['groupIce2025', 'faceoff2025', 'mayorFood2025', 'foodTable2025', 'foodBins2025', 'raffle2025'].map((k) => photos[k]);
 export const gallery2024 = ['faceoff2024', 'team2024', 'trio2024', 'volunteers2024'].map((k) => photos[k]);

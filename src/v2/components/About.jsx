@@ -76,13 +76,13 @@ const About = () => {
                 <dd className="display">
                   <RollingFigure value={`$${fmt(totals.dollars)}`} />
                 </dd>
-                <dt>raised for the Aurora Food Pantry in 2024 and 2025</dt>
+                <dt>raised for the Aurora Food Pantry from 2024 to 2026</dt>
               </div>
               <div data-reveal style={{ '--i': 2 }}>
                 <dd className="display">
                   <RollingFigure value={fmt(totals.pounds)} />
                 </dd>
-                <dt>pounds of food collected over the same two games</dt>
+                <dt>pounds of food collected over the same three games</dt>
               </div>
             </dl>
           </div>

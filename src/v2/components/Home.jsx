@@ -11,13 +11,13 @@ import { useViewTransitionState } from '../lib/useViewTransitionState';
 import { Slip, SlipGroup, SlipTotal, Row } from './Slip';
 import logo from '../../images/logo.png';
 import { photos } from '../data/photos';
-import { event2026 as ev, results, totals, fmt } from '../data/event';
+import { event2026 as ev, results, result2026 as r26, totals, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
 import { useFitText } from '../lib/useFitText';
 import { prefersReducedMotion } from '../lib/useOverlay';
 
-// pictures that crop cleanly on a phone (the faceoff photo cuts the centre-ice logo in half, so it stays in the gallery)
-const heroSlides = [photos.groupIce2025, photos.team2024, photos.mayorFood2025, photos.foodBins2025];
+// this year's night, start to finish: the teams, the food table, the pantry, the MVP
+const heroSlides = [photos.team2026, photos.foodTable2026, photos.pantryDropoff2026, photos.mvp2026];
 
 // the rink photo: four pictures crossfade slowly, each drifting a little while it holds.
 // The rotation waits for the first picture, so a slow connection never skips past it.
@@ -76,15 +76,15 @@ const Hero = () => {
                 <span className="load-line"><span style={{ '--i': 1 }}>Hunger</span></span>
               </h1>
               <p className="h-lead hero__when" data-load style={{ '--d': '360ms' }}>
-                Thank you for coming out
+                ${fmt(r26.dollars)} and {fmt(r26.pounds)}&nbsp;lbs of food
                 <br />
-                to our fourth game on November&nbsp;28
+                Our biggest year yet
               </p>
             </div>
             <div className="hero__lower">
             <p className="measure-wide pretty" data-load style={{ '--d': '440ms' }}>
-              To everyone who played, cheered, brought groceries, bought raffle tickets and volunteered: thank you. We are
-              counting the food and money for the Aurora Food Pantry now, and we will post the totals and photos here soon.
+              That is what our fourth game on November 28 raised for the Aurora Food Pantry. To everyone who played, cheered,
+              brought groceries, bought raffle tickets and volunteered: thank you.
             </p>
             <div className="hero__actions" data-load style={{ '--d': '520ms' }}>
               <div className="hero__cta">
@@ -115,20 +115,23 @@ const Night = () => (
     <div className="wrap grid12">
       <div className="night__intro">
         <h2 id="night-title" className="display h-head" data-reveal>
-          Thank you for coming
+          Our biggest year yet
         </h2>
         <p className="lead measure pretty" data-reveal style={{ '--i': 1 }}>
-          Our fourth game is in the books. Thank you to the players, everyone in the stands, the volunteers at the food
-          table, our sponsors, the {ev.game.place} and {ev.party.place} for hosting the after party.
+          Thank you to the players, everyone in the stands, the volunteers at the food table, our sponsors, the{' '}
+          {ev.game.place} and {ev.party.place} for hosting the after party.
         </p>
         <div className="bring" data-reveal style={{ '--i': 2 }}>
-          <h3 className="h-lead">Coming soon</h3>
+          <h3 className="h-lead">The 2026 game</h3>
           <ul>
             <li>
-              <strong>The 2026 totals:</strong> money raised and food collected for the Aurora Food Pantry.
+              <strong>${fmt(r26.dollars)} raised</strong> for the Aurora Food Pantry.
             </li>
             <li>
-              <strong>Photos</strong> from the game and the after party.
+              <strong>{fmt(r26.pounds)} pounds of food,</strong> weighed in at the pantry. Nearly double 2025.
+            </li>
+            <li>
+              <strong>Player of the Game:</strong> the Frank Antonini Memorial Award, presented at the after party.
             </li>
           </ul>
         </div>
@@ -144,7 +147,10 @@ const Night = () => (
           <Row label="After party" value="7:30 PM" />
           <Row label="Raffle draw" value="At the party" />
         </SlipGroup>
-        <SlipTotal label="2026 totals" value="Being counted" />
+        <SlipGroup heading="For the Aurora Food Pantry">
+          <Row label="Raised" value={`$${fmt(r26.dollars)}`} />
+        </SlipGroup>
+        <SlipTotal label="Food collected" value={`${fmt(r26.pounds)} lbs`} />
       </Slip>
     </div>
   </section>
@@ -159,15 +165,15 @@ const Numbers = () => (
             Every year, more food
           </h2>
           <p className="measure numbers__note pretty" data-reveal style={{ '--i': 1 }}>
-            What the 2024 and 2025 games collected for the Aurora Food Pantry. The 2025 game brought in three times the
-            food of the year before.
+            What our last three games collected for the Aurora Food Pantry. The 2026 game brought in nearly twice the food
+            of the year before.
           </p>
         </div>
         <p className="numbers__total">
           <span className="display numbers__figure">
             <RollingFigure value={fmt(totals.pounds)} />
           </span>
-          <span className="lead">pounds of food in two years, and more than ${fmt(totals.dollars)} raised</span>
+          <span className="lead">pounds of food in three years, and more than ${fmt(totals.dollars)} raised</span>
         </p>
       </div>
 
@@ -179,12 +185,12 @@ const Numbers = () => (
             <Row label="Food collected" value={`${fmt(r.pounds)} lbs`} />
           </SlipGroup>
         ))}
-        <SlipGroup heading="Two-year total">
+        <SlipGroup heading="Three-year total">
           <Row label="Raised" value={`$${fmt(totals.dollars)}`} />
         </SlipGroup>
         <SlipTotal label="Food collected" value={`${fmt(totals.pounds)} lbs`} />
         <p className="slip__foot small">
-          Each year raised a little over these amounts. The 2026 totals are being counted and will be added here soon.
+          2024 and 2025 each raised a little over these amounts.
         </p>
       </Slip>
     </div>
@@ -192,14 +198,14 @@ const Numbers = () => (
 );
 
 const tiles = [
+  photos.team2026,
+  photos.foodTable2026,
+  photos.pantryScale2026,
+  photos.mvp2026,
   photos.groupIce2025,
   photos.faceoff2025,
-  photos.mayorFood2025,
   photos.foodBins2025,
   photos.team2024,
-  photos.raffle2025,
-  photos.trio2024,
-  photos.volunteers2024,
 ];
 
 const Gallery = () => {
@@ -212,7 +218,7 @@ const Gallery = () => {
             From the ice
           </h2>
           <RouterLink to="/previous-events" viewTransition className="link" data-reveal style={{ '--i': 1 }}>
-            Every photo from 2024 and 2025
+            Every photo from 2024 to 2026
           </RouterLink>
         </div>
         <ul className="tiles">
@@ -264,9 +270,9 @@ const Letter = () => (
               the year before.
             </p>
             <p>
-              Our fourth year was Saturday, November 28. Thank you to everyone who came out, brought a bag of groceries,
-              stayed for the after party and bought raffle tickets. All of it goes to families who need it, right here at
-              home.
+              Our fourth year, on November 28, was our biggest: ${fmt(r26.dollars)} and {fmt(r26.pounds)} pounds of food.
+              Thank you to everyone who came out, brought a bag of groceries, stayed for the after party and bought raffle
+              tickets. All of it goes to families who need it, right here at home.
             </p>
           </div>
           <p className="letter__sign">

@@ -6,7 +6,7 @@ import RollingFigure from './RollingFigure';
 import FitTitle from './FitTitle';
 import { Slip, SlipTotal, Row } from './Slip';
 import { ExpandIcon } from './Icons';
-import { photos, gallery2024, gallery2025 } from '../data/photos';
+import { photos, gallery2024, gallery2025, gallery2026 } from '../data/photos';
 import { results, totals, fmt } from '../data/event';
 import { useReveal } from '../lib/useReveal';
 
@@ -22,8 +22,15 @@ const years = [
     ...results[1],
     edition: '3rd annual',
     title: 'The 2025 charity game',
-    text: 'Our biggest year yet. Thanks to the incredible support of our community, the food drive tripled and we hosted our largest after party and raffle.',
+    text: 'Thanks to the incredible support of our community, the food drive tripled and we hosted our largest after party and raffle.',
     photos: gallery2025,
+  },
+  {
+    ...results[2],
+    edition: '4th annual',
+    title: 'The 2026 charity game',
+    text: 'The biggest year in our history. The food drive nearly doubled, to 3,063 pounds weighed in at the Aurora Food Pantry, and the after party closed with the Player of the Game plaque, the Frank Antonini Memorial Award.',
+    photos: gallery2026,
   },
 ];
 
@@ -102,7 +109,7 @@ const PreviousEvents = () => {
           <div className="past__text">
             <FitTitle lines={['Past years']} max={200} />
             <p className="lead measure pretty" data-load style={{ '--d': '300ms' }}>
-              What our 2024 and 2025 charity games raised for the Aurora Food Pantry, and what the nights looked like.
+              What our 2024, 2025 and 2026 charity games raised for the Aurora Food Pantry, and what the nights looked like.
             </p>
             <dl className="past__stats" data-load style={{ '--d': '420ms' }}>
               <div>
@@ -120,14 +127,15 @@ const PreviousEvents = () => {
             </dl>
           </div>
           <figure className="past__photo" data-load="open">
-            <Picture photo={photos.team2024} sizes="(min-width: 1024px) 50vw, 100vw" priority />
-            <figcaption className="hero__caption">{photos.team2024.caption}</figcaption>
+            <Picture photo={photos.team2026} sizes="(min-width: 1024px) 50vw, 100vw" priority />
+            <figcaption className="hero__caption">{photos.team2026.caption}</figcaption>
           </figure>
         </div>
       </section>
 
-      <Year y={years[0]} ground="ground-paper" />
+      <Year y={years[2]} ground="ground-paper" />
       <Year y={years[1]} ground="ground-navy on-dark" flip />
+      <Year y={years[0]} ground="ground-paper" />
 
       <section className="section ground-red on-red next" aria-labelledby="next-title">
         <div className="wrap next__inner">
@@ -135,7 +143,7 @@ const PreviousEvents = () => {
             2026 is in the books
           </h2>
           <p className="lead" data-reveal style={{ '--i': 1 }}>
-            Thank you for coming out on November 28. Photos and totals from our fourth year are coming soon.
+            Thank you for coming out on November 28: $7,000 and 3,063 pounds of food, the biggest year in our history.
           </p>
           <div className="next__cta" data-reveal style={{ '--i': 2 }}>
             <RouterLink to="/upcoming-events" viewTransition className="btn btn-paper">

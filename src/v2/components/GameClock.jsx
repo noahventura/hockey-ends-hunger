@@ -18,7 +18,7 @@ const live = {
   },
   after: {
     title: 'Thank you',
-    text: 'Thanks for coming out to our fourth game. Totals for the Aurora Food Pantry are coming soon.',
+    text: 'Thanks for coming out to our fourth game: $7,000 and 3,063 pounds of food for the Aurora Food Pantry.',
   },
 };
 

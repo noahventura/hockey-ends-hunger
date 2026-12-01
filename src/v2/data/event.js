@@ -50,11 +50,14 @@ export const sponsors2025 = [
   "TJ's Bar and Grill",
 ];
 
-// the published totals are "over" amounts, so these are floors
+// 2024 and 2025 were published as "over" amounts, so those are floors; 2026 is the final count
 export const results = [
   { year: '2024', dollars: 2200, pounds: 550 },
   { year: '2025', dollars: 4200, pounds: 1661 },
+  { year: '2026', dollars: 7000, pounds: 3063 },
 ];
+
+export const result2026 = results[2];
 
 export const totals = results.reduce(
   (t, r) => ({ dollars: t.dollars + r.dollars, pounds: t.pounds + r.pounds }),
